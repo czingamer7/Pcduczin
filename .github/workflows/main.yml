@@ -1,0 +1,16 @@
+      - name: Unpack verified desktop package
+        run: |
+          $payload = @'
+          COLE_AQUI_TODO_O_BASE64_DO_ZIP
+          '@
+
+          $bytes = [Convert]::FromBase64String(
+              ($payload -replace '\s', '')
+          )
+
+          $zipPath = Join-Path $env:TEMP 'desktop.zip'
+          $extractPath = Join-Path $env:TEMP 'desktop'
+
+          [IO.File]::WriteAllBytes($zipPath, $bytes)
+
+          Expand-Archive -Path $zipPath -DestinationPath $extractPath -Force
